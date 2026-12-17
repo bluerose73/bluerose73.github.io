@@ -1,0 +1,10 @@
+---
+layout: redesign
+title: Blog
+nav: "blog"
+permalink: /blog/
+---
+<p class="eyebrow">Blog</p>
+<h1>Blog</h1>
+<p class="lead">Articles I've written.</p>
+<section class="section" aria-label="Posts"><div class="grid">{% for post in site.posts %}<a class="card" href="{{ post.url | relative_url }}"><p class="meta">{{ post.date | date: "%B %-d, %Y" }}</p><h2>{{ post.title | escape }}</h2><span class="arrow" aria-hidden="true">↗</span></a>{% else %}<p class="meta">No posts yet.</p>{% endfor %}</div></section>

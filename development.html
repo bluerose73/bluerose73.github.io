@@ -1,0 +1,20 @@
+---
+layout: redesign
+title: Development
+nav: development
+permalink: /development/
+---
+<p class="eyebrow">Projects</p>
+<h1>Development</h1>
+<p class="lead">GitHub repositories that I've built.</p>
+<section class="section" aria-label="Projects">
+    {% assign repositories = site.github.public_repositories | where: "fork", false | where: "archived", false | sort: "stargazers_count" | reverse %}
+    <div class="grid">
+        {% for repo in repositories limit: site.projects.limit %}
+        <a class="card" href="{{ repo.html_url }}"><h3>{{ repo.name | escape }}</h3><p>{{ repo.description | escape }}</p><p class="meta">{{ repo.language | escape }}{% if repo.stargazers_count %} · ★ {{ repo.stargazers_count }}{% endif %}</p><span class="arrow" aria-hidden="true">↗</span></a>
+        {% else %}
+        <a class="card" href="https://github.com/bluerose73"><h3>GitHub</h3><p>View repositories on GitHub.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        {% endfor %}
+    </div>
+    <div class="links"><a class="pill" href="https://github.com/bluerose73">View all on GitHub ↗</a></div>
+</section>

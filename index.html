@@ -1,3 +1,23 @@
 ---
-layout: home
+layout: redesign
+title: Home
+nav: home
 ---
+{% assign user = site.github.owner %}
+<section class="hero">
+    <div>
+        <h1>Shengjie Ma</h1>
+        <p class="lead">Python &amp; C++ developer | LLM researcher</p>
+        <div class="links"><a class="pill" href="https://github.com/bluerose73">GitHub ↗</a><a class="pill" href="https://www.linkedin.com/in/shengjie-ma/">LinkedIn ↗</a>{% if user.email %}<a class="pill" href="mailto:{{ user.email }}">Email ↗</a>{% endif %}</div>
+    </div>
+    {% if user.avatar_url %}<img class="avatar" src="{{ user.avatar_url }}" alt="Shengjie Ma">{% endif %}
+</section>
+<section class="section">
+    <p class="eyebrow">Explore</p>
+    <h2>Work &amp; ideas</h2>
+    <div class="grid">
+        <a class="card" href="{{ '/development/' | relative_url }}"><h3>Development</h3><p>GitHub repositories that I've built.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="card" href="{{ '/research/' | relative_url }}"><h3>Research</h3><p>Research and interests.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="card" href="{{ '/blog/' | relative_url }}"><h3>Blog</h3><p>Articles I've written.</p><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+</section>
